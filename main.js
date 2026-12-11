@@ -1,4 +1,4 @@
-// Smouha Hospital Academy - Main Script (Auto-merge Clinical Pharmacy)
+// Smouha Hospital Academy - Main Script (Playlist-based Library)
 const defaultContent = {
   centers: [
     { en: "Stroke & Neurointervention", ar: "السكتة الدماغية والتدخل العصبي", descEn: "Comprehensive stroke center with international SILC accreditation from SVIN. Advanced neurointerventional procedures and training.", descAr: "مركز شامل للسكتة الدماغية معتمد دولياً من SVIN. إجراءات تدخل عصبي متقدمة وتدريب." },
@@ -25,26 +25,33 @@ const defaultContent = {
     { en: "Other Departments", ar: "الأقسام الأخرى", descEn: "Additional clinical and support departments within the campus.", descAr: "الأقسام السريرية والداعمة الأخرى داخل المجمع." }
   ],
   library: [
-    { titleEn: "Stroke Code Simulation Workshop", titleAr: "ورشة محاكاة كود السكتة الدماغية", cat: "Neurointervention", type: "Lecture", url: "", likes: 0, liked: false },
-    { titleEn: "GAHAR Quality Standards Overview", titleAr: "نظرة عامة على معايير جودة GAHAR", cat: "Quality", type: "Awareness", url: "", likes: 0, liked: false },
-    { titleEn: "Pediatric Cardiac Intervention Basics", titleAr: "أساسيات التدخل القلبي عند الأطفال", cat: "Pediatric", type: "Lecture", url: "", likes: 0, liked: false },
-    { titleEn: "Nursing Excellence in ICU", titleAr: "التميز التمريضي في العناية المركزة", cat: "Nursing", type: "Training", url: "", likes: 0, liked: false },
-    { titleEn: "Medical Device Innovation at MEDRA", titleAr: "ابتكار الأجهزة الطبية في مدرا", cat: "Innovation", type: "Lecture", url: "", likes: 0, liked: false },
-    { titleEn: "(1st) Summit Hemodialysis Transition Critical Decisions - Part 1", titleAr: "قمة سموحة الأولى لقرارات الانتقال الحرجة في الغسيل الكلوي - الجزء 1", cat: "Clinical Pharmacy", subcat: "Smouha Clinical Critical Decision Summit", type: "Lecture", url: "https://youtu.be/twiIBhpsj2s", likes: 0, liked: false },
-    { titleEn: "(1st) Summit Hemodialysis Transition Critical Decisions - Part 2", titleAr: "قمة سموحة الأولى لقرارات الانتقال الحرجة في الغسيل الكلوي - الجزء 2", cat: "Clinical Pharmacy", subcat: "Smouha Clinical Critical Decision Summit", type: "Lecture", url: "https://youtu.be/C2IaEZYHTsA", likes: 0, liked: false },
-    { titleEn: "(1st) Summit Hemodialysis Transition Critical Decisions - Part 3", titleAr: "قمة سموحة الأولى لقرارات الانتقال الحرجة في الغسيل الكلوي - الجزء 3", cat: "Clinical Pharmacy", subcat: "Smouha Clinical Critical Decision Summit", type: "Lecture", url: "https://youtu.be/Yzkgmq_yvh8", likes: 0, liked: false },
-    { titleEn: "(1st) Summit Hemodialysis Transition Critical Decisions - Part 4", titleAr: "قمة سموحة الأولى لقرارات الانتقال الحرجة في الغسيل الكلوي - الجزء 4", cat: "Clinical Pharmacy", subcat: "Smouha Clinical Critical Decision Summit", type: "Lecture", url: "https://youtu.be/sIaeQjYdoiA", likes: 0, liked: false },
-    { titleEn: "(1st) Summit Hemodialysis Transition Critical Decisions - Part 5", titleAr: "قمة سموحة الأولى لقرارات الانتقال الحرجة في الغسيل الكلوي - الجزء 5", cat: "Clinical Pharmacy", subcat: "Smouha Clinical Critical Decision Summit", type: "Lecture", url: "https://youtu.be/NvXPL8IKvVc", likes: 0, liked: false },
-    { titleEn: "(1st) Summit Hemodialysis Transition Critical Decisions - Part 6", titleAr: "قمة سموحة الأولى لقرارات الانتقال الحرجة في الغسيل الكلوي - الجزء 6", cat: "Clinical Pharmacy", subcat: "Smouha Clinical Critical Decision Summit", type: "Lecture", url: "https://youtu.be/Gr0rbrITYAQ", likes: 0, liked: false },
-    { titleEn: "(1st) Summit Hemodialysis Transition Critical Decisions - Part 7", titleAr: "قمة سموحة الأولى لقرارات الانتقال الحرجة في الغسيل الكلوي - الجزء 7", cat: "Clinical Pharmacy", subcat: "Smouha Clinical Critical Decision Summit", type: "Lecture", url: "https://youtu.be/bpoqPrgBgzg", likes: 0, liked: false },
-    { titleEn: "(1st) Summit Hemodialysis Transition Critical Decisions - Part 8", titleAr: "قمة سموحة الأولى لقرارات الانتقال الحرجة في الغسيل الكلوي - الجزء 8", cat: "Clinical Pharmacy", subcat: "Smouha Clinical Critical Decision Summit", type: "Lecture", url: "https://youtu.be/DyxeIvShuiM", likes: 0, liked: false },
-    { titleEn: "(1st) Summit Hemodialysis Transition Critical Decisions - Part 9", titleAr: "قمة سموحة الأولى لقرارات الانتقال الحرجة في الغسيل الكلوي - الجزء 9", cat: "Clinical Pharmacy", subcat: "Smouha Clinical Critical Decision Summit", type: "Lecture", url: "https://youtu.be/8UI3iqplzl4", likes: 0, liked: false },
-    { titleEn: "(1st) Summit Hemodialysis Transition Critical Decisions - Part 16", titleAr: "قمة سموحة الأولى لقرارات الانتقال الحرجة في الغسيل الكلوي - الجزء 16", cat: "Clinical Pharmacy", subcat: "Smouha Clinical Critical Decision Summit", type: "Lecture", url: "https://youtu.be/QAj-PadX9DM", likes: 0, liked: false }
+    { titleEn: "Yasmine Yousry - Clinical Pharmacist", titleAr: "ياسمين يسري - صيدلانية إكلينيكية", cat: "Clinical Pharmacy", subcat: "1st Smouha Clinical Pharmacy Meeting", type: "Lecture", url: "https://youtu.be/8FhhHtOxIm0", likes: 0, liked: false },
+    { titleEn: "Reem Abdulmaksoud Orz - Clinical Nutritionist", titleAr: "ريم عبدالمقصود - أخصائية تغذية إكلينيكية", cat: "Clinical Pharmacy", subcat: "1st Smouha Clinical Pharmacy Meeting", type: "Lecture", url: "https://youtu.be/e9Skol3HdIY", likes: 0, liked: false },
+    { titleEn: "Rowan Ahmed Gadelkarim - Nutrition in Healthcare", titleAr: "روان أحمد جاد الكريم - التغذية في الرعاية الصحية", cat: "Clinical Pharmacy", subcat: "1st Smouha Clinical Pharmacy Meeting", type: "Lecture", url: "https://youtu.be/ENefs_Zj0UU", likes: 0, liked: false },
+    { titleEn: "Rana Yasser Saeed - Clinical Pharmacist", titleAr: "رنا ياسر سعيد - صيدلانية إكلينيكية", cat: "Clinical Pharmacy", subcat: "1st Smouha Clinical Pharmacy Meeting", type: "Lecture", url: "https://youtu.be/L-KfMmJV2jE", likes: 0, liked: false },
+    { titleEn: "Sherouk Hosny Abd El Aal - Clinical Pharmacy & Nutrition", titleAr: "شروق حسني عبد العال - الصيدلة والتغذية الإكلينيكية", cat: "Clinical Pharmacy", subcat: "1st Smouha Clinical Pharmacy Meeting", type: "Lecture", url: "https://youtu.be/emBZ11frQ70", likes: 0, liked: false },
+    { titleEn: "Dr. Asmaa Abdelghany Abouzeid - Senior Registrar", titleAr: "د. أسماء عبد الغني أبو زيد - مسجلة أولى", cat: "Clinical Pharmacy", subcat: "1st Smouha Clinical Pharmacy Meeting", type: "Lecture", url: "https://youtu.be/C2IaEZYHTsA", likes: 0, liked: false },
+    { titleEn: "Salma Said Elmaghraby - Clinical Pharmacist", titleAr: "سلمى سعيد المغربي - صيدلانية إكلينيكية", cat: "Clinical Pharmacy", subcat: "1st Smouha Clinical Pharmacy Meeting", type: "Lecture", url: "https://youtu.be/Yzkgmq_yvh8", likes: 0, liked: false },
+    { titleEn: "Part 16", titleAr: "الجزء 16", cat: "Clinical Pharmacy", subcat: "1st Smouha Clinical Pharmacy Meeting", type: "Lecture", url: "https://youtu.be/QAj-PadX9DM", likes: 0, liked: false },
+    { titleEn: "Aya Ahmed - Clinical Pharmacist", titleAr: "آية أحمد - صيدلانية إكلينيكية", cat: "Clinical Pharmacy", subcat: "1st Smouha Clinical Pharmacy Meeting", type: "Lecture", url: "https://youtu.be/sIaeQjYdoiA", likes: 0, liked: false },
+    { titleEn: "Miral Abou El Dahab - Clinical Pharmacist", titleAr: "ميرال أبو الدهب - صيدلانية إكلينيكية", cat: "Clinical Pharmacy", subcat: "1st Smouha Clinical Pharmacy Meeting", type: "Lecture", url: "https://youtu.be/NvXPL8IKvVc", likes: 0, liked: false },
+    { titleEn: "Nadeen Abdulkareem Shamekh - Clinical Pharmacist", titleAr: "نادين عبد الكريم شمّيخ - صيدلانية إكلينيكية", cat: "Clinical Pharmacy", subcat: "1st Smouha Clinical Pharmacy Meeting", type: "Lecture", url: "https://youtu.be/Gr0rbrITYAQ", likes: 0, liked: false },
+    { titleEn: "Discussion", titleAr: "نقاش", cat: "Clinical Pharmacy", subcat: "1st Smouha Clinical Pharmacy Meeting", type: "Lecture", url: "https://youtu.be/bpoqPrgBgzg", likes: 0, liked: false },
+    { titleEn: "Rowan Alam - Clinical Pharmacist", titleAr: "روان عالم - صيدلانية إكلينيكية", cat: "Clinical Pharmacy", subcat: "1st Smouha Clinical Pharmacy Meeting", type: "Lecture", url: "https://youtu.be/DyxeIvShuiM", likes: 0, liked: false },
+    { titleEn: "Marwa Atef Alsakhawy - Clinical Pharmacist", titleAr: "مروة عاطف السخاوي - صيدلانية إكلينيكية", cat: "Clinical Pharmacy", subcat: "1st Smouha Clinical Pharmacy Meeting", type: "Lecture", url: "https://youtu.be/8UI3iqplzl4", likes: 0, liked: false },
+    { titleEn: "Summit Session", titleAr: "جلسة القمة", cat: "Clinical Pharmacy", subcat: "1st Smouha Clinical Pharmacy Meeting", type: "Lecture", url: "https://youtu.be/twiIBhpsj2s", likes: 0, liked: false },
+    { titleEn: "Prof. Mohamed Sobhy - Cardiology", titleAr: "أ.د. محمد صبحي - أمراض القلب", cat: "Educational Podcasts", subcat: "Cardiology", type: "Podcast", url: "https://youtu.be/O5T0As-9g30", likes: 0, liked: false },
+    { titleEn: "Prof. Reham Wagdy - Pediatric Cardiology", titleAr: "أ.د. ريهام وجدي - قلب الأطفال", cat: "Educational Podcasts", subcat: "Pediatric Cardiology", type: "Podcast", url: "https://youtu.be/H5EOTZ_EC6s", likes: 0, liked: false },
+    { titleEn: "Dr. Rana Ehab Kandil - Pediatric ECG", titleAr: "د. رنا إيهاب قنديل - كهرباء قلب الأطفال", cat: "Educational Podcasts", subcat: "Pediatric Cardiology", type: "Podcast", url: "https://youtu.be/KpyzTprHEx8", likes: 0, liked: false },
+    { titleEn: "Dr. Nesma Salah Howary - Echo in Pediatric Emergencies", titleAr: "د. نسمة صلاح هواري - الإيكو في طوارئ الأطفال", cat: "Educational Podcasts", subcat: "Pediatric Cardiology", type: "Podcast", url: "https://youtu.be/eScLQEw0vHE", likes: 0, liked: false },
+    { titleEn: "Eng. Raafat Ahmed - Pediatric Cath Lab", titleAr: "م. رافت أحمد - وحدة قسطرة قلب الأطفال", cat: "Educational Podcasts", subcat: "Pediatric Cardiology", type: "Podcast", url: "https://youtu.be/yVRtMgvH458", likes: 0, liked: false },
+    { titleEn: "Smouha Videos 5", titleAr: "فيديوهات سموحة 5", cat: "Educational Podcasts", type: "Podcast", url: "https://youtu.be/bEaJw4KApeA", likes: 0, liked: false }
   ]
 };
 
 let currentLang = localStorage.getItem('academyLang') || 'en';
 let content = JSON.parse(localStorage.getItem('academyContent')) || JSON.parse(JSON.stringify(defaultContent));
+let activeCategory = localStorage.getItem('activeCategory') || null;
 
 function mergeNewVideos() {
   const existingUrls = new Set(content.library.map(v => v.url).filter(Boolean));
@@ -78,10 +85,6 @@ function getEmbedUrl(url) {
   if (!url) return null;
   const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
   if (yt) return `https://www.youtube.com/embed/${yt[1]}?rel=0&modestbranding=1`;
-  const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
-  if (vimeo) return `https://player.vimeo.com/video/${vimeo[1]}`;
-  const dm = url.match(/dailymotion\.com\/video\/([a-zA-Z0-9]+)/);
-  if (dm) return `https://www.dailymotion.com/embed/video/${dm[1]}`;
   return null;
 }
 
@@ -89,11 +92,25 @@ function getThumbnail(url) {
   if (!url) return null;
   const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
   if (yt) return `https://img.youtube.com/vi/${yt[1]}/hqdefault.jpg`;
-  const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
-  if (vimeo) return `https://vumbnail.com/${vimeo[1]}.jpg`;
-  const dm = url.match(/dailymotion\.com\/video\/([a-zA-Z0-9]+)/);
-  if (dm) return `https://www.dailymotion.com/thumbnail/video/${dm[1]}`;
   return null;
+}
+
+function getCategories() {
+  const cats = {};
+  content.library.forEach(v => {
+    const key = v.cat || 'General';
+    if (!cats[key]) cats[key] = { count: 0, sampleUrl: v.url };
+    cats[key].count++;
+    if (!cats[key].sampleUrl && v.url) cats[key].sampleUrl = v.url;
+  });
+  return cats;
+}
+
+function showCategory(cat) {
+  activeCategory = cat;
+  localStorage.setItem('activeCategory', cat || '');
+  renderAll();
+  document.getElementById('library').scrollIntoView({ behavior: 'smooth' });
 }
 
 function renderAll() {
@@ -118,30 +135,44 @@ function renderAll() {
   }
   const libraryGrid = document.getElementById('libraryGrid');
   if (libraryGrid) {
-    const groups = {};
-    content.library.forEach((v, idx) => {
-      const key = v.cat || 'General';
-      if (!groups[key]) groups[key] = [];
-      groups[key].push({ ...v, idx });
-    });
-
-    let html = '';
-    Object.keys(groups).forEach(cat => {
-      html += `<h4 style="grid-column:1/-1; margin:2rem 0 1rem; color:var(--navy); border-bottom:2px solid var(--gold); padding-bottom:0.5rem;">${cat}</h4>`;
-      groups[cat].forEach(v => {
+    const categories = getCategories();
+    if (!activeCategory) {
+      libraryGrid.innerHTML = Object.keys(categories).map(cat => {
+        const sample = categories[cat].sampleUrl;
+        const thumb = getThumbnail(sample) || '';
+        const media = thumb
+          ? `<img src="${thumb}" alt="${cat}" style="width:100%;height:180px;object-fit:cover;border-radius:8px 8px 0 0;">`
+          : `<div style="height:180px;background:#1B4F8A;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:2.5rem;border-radius:8px 8px 0 0;">▶</div>`;
+        return `
+          <div class="video-card" style="cursor:pointer;" onclick="showCategory('${cat.replace(/'/g, "\\'")}')">
+            ${media}
+            <div class="video-info">
+              <h5>${cat}</h5>
+              <p style="font-size:0.85rem; color:#666;">${categories[cat].count} videos</p>
+              <span style="color:var(--gold); font-weight:600;">Explore →</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    } else {
+      const videos = content.library.map((v, idx) => ({...v, idx})).filter(v => v.cat === activeCategory);
+      let html = `<div style="grid-column:1/-1; margin-bottom:1rem;">
+        <button onclick="showCategory(null)" class="btn" style="background:var(--navy);">← Back to Categories</button>
+        <h4 style="display:inline-block; margin-left:1rem; color:var(--navy);">${activeCategory}</h4>
+      </div>`;
+      html += videos.map(v => {
         const embed = getEmbedUrl(v.url);
         const thumb = getThumbnail(v.url);
         let media = `<div class="video-thumb" style="display:flex;align-items:center;justify-content:center;font-size:3rem;color:var(--gold);">▶</div>`;
         if (embed) {
-          media = `
-            <div class="video-thumb" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
-              <iframe src="${embed}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>`;
+          media = `<div class="video-thumb" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+            <iframe src="${embed}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>`;
         } else if (thumb) {
           media = `<div class="video-thumb"><img src="${thumb}" alt="Thumbnail" style="width:100%;height:100%;object-fit:cover;"></div>`;
         }
         const sub = v.subcat ? `<br><small style="color:var(--gold);">${v.subcat}</small>` : '';
-        html += `
+        return `
           <div class="video-card">
             ${media}
             <div class="video-info">
@@ -155,9 +186,9 @@ function renderAll() {
             </div>
           </div>
         `;
-      });
-    });
-    libraryGrid.innerHTML = html;
+      }).join('');
+      libraryGrid.innerHTML = html;
+    }
   }
 }
 
@@ -184,10 +215,12 @@ function toggleLike(index) {
 document.querySelectorAll('nav a').forEach(a => {
   a.addEventListener('click', e => {
     e.preventDefault();
-    document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+    const target = a.getAttribute('href');
+    if (target === '#library') activeCategory = null;
+    document.querySelector(target).scrollIntoView({ behavior: 'smooth' });
   });
 });
 
 window.addEventListener('focus', () => { reloadContent(); renderAll(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { reloadContent(); renderAll(); } });
-setInterval(() => { reloadContent(); renderAll(); }, 5000);
+setInterval(() => { reloadContent(); renderAll(); }, 8000);
