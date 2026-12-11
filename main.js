@@ -143,8 +143,9 @@ function renderAll() {
         const media = thumb
           ? `<img src="${thumb}" alt="${cat}" style="width:100%;height:180px;object-fit:cover;border-radius:8px 8px 0 0;">`
           : `<div style="height:180px;background:#1B4F8A;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:2.5rem;border-radius:8px 8px 0 0;">▶</div>`;
+        const page = cat === 'Clinical Pharmacy' ? 'clinical-pharmacy.html' : cat === 'Educational Podcasts' ? 'educational-podcasts.html' : '#';
         return `
-          <div class="video-card" style="cursor:pointer;" onclick="showCategory('${cat.replace(/'/g, "\\'")}')">
+          <div class="video-card" style="cursor:pointer;" onclick="location.href='${page}'">
             ${media}
             <div class="video-info">
               <h5>${cat}</h5>
