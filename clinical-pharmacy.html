@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinical Pharmacy | Smouha Academy</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="20261103183704286-a818bc5e-2a91-492c-a914-62e47eb9ca4f.png">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo-area">
+        <img src="20261103183704286-a818bc5e-2a91-492c-a914-62e47eb9ca4f.png" alt="Logo">
+        <div class="logo-text">
+          <h1>Smouha Academy</h1>
+          <span>Clinical Pharmacy</span>
+        </div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#library">Library</a></li>
+        </ul>
+      </nav>
+      <button class="lang-switch" onclick="document.body.classList.toggle('rtl')">العربية</button>
+    </div>
+  </header>
+
+  <section style="padding-top:120px;">
+    <div class="section-title">
+      <h3>Clinical Pharmacy</h3>
+      <p>1st Smouha Clinical Pharmacy Meeting — Advanced clinical pharmacy education, critical decision summits, and practice resources from Smouha Specialized University Hospital.</p>
+    </div>
+    <div class="library-grid" id="videos"></div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Smouha Hospital Academy</p>
+  </footer>
+
+  <script>
+    const videos = [
+      { title: "Yasmine Yousry - Clinical Pharmacist", url: "https://youtu.be/8FhhHtOxIm0" },
+      { title: "Reem Abdulmaksoud Orz - Clinical Nutritionist", url: "https://youtu.be/e9Skol3HdIY" },
+      { title: "Rowan Ahmed Gadelkarim - Nutrition in Healthcare", url: "https://youtu.be/ENefs_Zj0UU" },
+      { title: "Rana Yasser Saeed - Clinical Pharmacist", url: "https://youtu.be/L-KfMmJV2jE" },
+      { title: "Sherouk Hosny Abd El Aal - Clinical Pharmacy & Nutrition", url: "https://youtu.be/emBZ11frQ70" },
+      { title: "Dr. Asmaa Abdelghany Abouzeid - Senior Registrar", url: "https://youtu.be/C2IaEZYHTsA" },
+      { title: "Salma Said Elmaghraby - Clinical Pharmacist", url: "https://youtu.be/Yzkgmq_yvh8" },
+      { title: "Part 16", url: "https://youtu.be/QAj-PadX9DM" },
+      { title: "Aya Ahmed - Clinical Pharmacist", url: "https://youtu.be/sIaeQjYdoiA" },
+      { title: "Miral Abou El Dahab - Clinical Pharmacist", url: "https://youtu.be/NvXPL8IKvVc" },
+      { title: "Nadeen Abdulkareem Shamekh - Clinical Pharmacist", url: "https://youtu.be/Gr0rbrITYAQ" },
+      { title: "Discussion", url: "https://youtu.be/bpoqPrgBgzg" },
+      { title: "Rowan Alam - Clinical Pharmacist", url: "https://youtu.be/DyxeIvShuiM" },
+      { title: "Marwa Atef Alsakhawy - Clinical Pharmacist", url: "https://youtu.be/8UI3iqplzl4" },
+      { title: "Summit Session", url: "https://youtu.be/twiIBhpsj2s" }
+    ];
+
+    function embed(url) {
+      const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([a-zA-Z0-9_-]{11})/);
+      return m ? `https://www.youtube.com/embed/${m[1]}?rel=0&modestbranding=1` : null;
+    }
+
+    document.getElementById('videos').innerHTML = videos.map(v => {
+      const src = embed(v.url);
+      return `
+        <div class="video-card">
+          <div class="video-thumb" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+            <iframe src="${src}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="video-info">
+            <h5>${v.title}</h5>
+            <p style="font-size:0.85rem;color:#666;">Clinical Pharmacy · 1st Smouha Clinical Pharmacy Meeting</p>
+          </div>
+        </div>
+      `;
+    }).join('');
+  </script>
+</body>
+</html>
