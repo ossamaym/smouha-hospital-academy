@@ -51,7 +51,8 @@ const defaultContent = {
 
 let currentLang = localStorage.getItem('academyLang') || 'en';
 let content = JSON.parse(localStorage.getItem('academyContent')) || JSON.parse(JSON.stringify(defaultContent));
-let activeCategory = localStorage.getItem('activeCategory') || null;
+let activeCategory = null; // always start with category view on homepage
+localStorage.removeItem('activeCategory');
 
 function mergeNewVideos() {
   const existingUrls = new Set(content.library.map(v => v.url).filter(Boolean));
@@ -136,7 +137,8 @@ function renderAll() {
   const libraryGrid = document.getElementById('libraryGrid');
   if (libraryGrid) {
     const categories = getCategories();
-    if (!activeCategory) {
+    // Homepage always shows category thumbs only — videos play on dedicated pages
+    if (true) {
       libraryGrid.innerHTML = Object.keys(categories).map(cat => {
         const sample = categories[cat].sampleUrl;
         const thumb = getThumbnail(sample) || '';
@@ -226,4 +228,4 @@ document.querySelectorAll('nav a').forEach(a => {
 
 window.addEventListener('focus', () => { reloadContent(); renderAll(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { reloadContent(); renderAll(); } });
-setInterval(() => { reloadContent(); renderAll(); }, 8000);
+// setInterval(() => { reloadContent(); renderAll(); }, 8000); // disabled to avoid reloading embeds
