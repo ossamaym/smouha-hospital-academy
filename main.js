@@ -215,10 +215,12 @@ function toggleLike(index) {
 
 document.querySelectorAll('nav a').forEach(a => {
   a.addEventListener('click', e => {
-    e.preventDefault();
     const target = a.getAttribute('href');
+    if (!target || !target.startsWith('#')) return; // allow normal navigation for page links
+    e.preventDefault();
     if (target === '#library') activeCategory = null;
-    document.querySelector(target).scrollIntoView({ behavior: 'smooth' });
+    const el = document.querySelector(target);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
   });
 });
 
