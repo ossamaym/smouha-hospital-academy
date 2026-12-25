@@ -30,7 +30,7 @@
   <section style="padding-top:120px;">
     <div class="section-title">
       <h3>Educational Podcasts</h3>
-      <p>Expert discussions and educational sessions from leading faculty at Smouha University Medical Campus, covering cardiology, pediatric cardiology, and related topics.</p>
+      <p>Expert discussions and educational sessions from leading faculty at Smouha University Medical Campus, covering cardiology, pediatric cardiology, pediatrics, and related topics.</p>
     </div>
     <div class="library-grid" id="videos"></div>
   </section>
@@ -40,18 +40,35 @@
   </footer>
 
   <script>
+    const pageUrl = window.location.href;
     const videos = [
       { title: "Prof. Mohamed Sobhy - Cardiology", url: "https://youtu.be/O5T0As-9g30" },
       { title: "Prof. Reham Wagdy - Pediatric Cardiology", url: "https://youtu.be/H5EOTZ_EC6s" },
       { title: "Dr. Rana Ehab Kandil - Pediatric ECG", url: "https://youtu.be/KpyzTprHEx8" },
       { title: "Dr. Nesma Salah Howary - Echo in Pediatric Emergencies", url: "https://youtu.be/eScLQEw0vHE" },
       { title: "Eng. Raafat Ahmed - Pediatric Cath Lab", url: "https://youtu.be/yVRtMgvH458" },
-      { title: "Smouha Videos 5", url: "https://youtu.be/bEaJw4KApeA" }
+      { title: "Smouha Videos 5", url: "https://youtu.be/bEaJw4KApeA" },
+      { title: "Dr. Moataz Shoufy - Pediatrics & Neonatology", url: "https://youtu.be/gWV_MpXrJ5c" },
+      { title: "Dr. Rana Ehab Kandil - Pediatric Cardiology Workshop Case", url: "https://youtube.com/shorts/vBEEQu4yrBk" },
+      { title: "Prof. Hany Adel - Pediatric Cardiology", url: "https://youtube.com/shorts/xbRVWVZbz_c" }
     ];
 
     function embed(url) {
-      const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([a-zA-Z0-9_-]{11})/);
+      const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
       return m ? `https://www.youtube.com/embed/${m[1]}?rel=0&modestbranding=1` : null;
+    }
+
+    function shareButtons(title) {
+      const shareText = encodeURIComponent(title + ' | Smouha Hospital Academy');
+      const shareUrl = encodeURIComponent(pageUrl);
+      return `
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:0.8rem; font-size:0.9rem;">
+          <a href="https://www.facebook.com/sharer/sharer.php?u=${shareUrl}&quote=${shareText}" target="_blank" rel="noopener" style="background:#1877F2; color:white; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">Facebook</a>
+          <a href="https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareText}" target="_blank" rel="noopener" style="background:#000; color:white; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">X / Twitter</a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}" target="_blank" rel="noopener" style="background:#0A66C2; color:white; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">LinkedIn</a>
+          <button onclick="navigator.clipboard.writeText(window.location.href + ' - ' + '${title.replace(/'/g, "\\'")}') ; alert('Link copied! Paste it on Instagram.')" style="background:#E1306C; color:white; border:none; padding:0.4rem 0.8rem; border-radius:6px; cursor:pointer;">Copy for Instagram</button>
+        </div>
+      `;
     }
 
     document.getElementById('videos').innerHTML = videos.map(v => {
@@ -64,6 +81,7 @@
           <div class="video-info">
             <h5>${v.title}</h5>
             <p style="font-size:0.85rem;color:#666;">Educational Podcasts</p>
+            ${shareButtons(v.title)}
           </div>
         </div>
       `;
