@@ -6,6 +6,14 @@
   <title>Educational Podcasts | Smouha Academy</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="20261103183704286-a818bc5e-2a91-492c-a914-62e47eb9ca4f.png">
+  <style>
+    .share-buttons { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.8rem; }
+    .share-buttons a, .share-buttons button { display: inline-flex; align-items: center; padding: 0.35rem 0.75rem; border-radius: 6px; text-decoration: none; font-size: 0.82rem; font-weight: 600; color: white; border: none; cursor: pointer; }
+    .share-fb { background: #1877F2; }
+    .share-x { background: #000; }
+    .share-li { background: #0A66C2; }
+    .share-ig { background: #E4405F; }
+  </style>
 </head>
 <body>
   <header>
@@ -40,7 +48,6 @@
   </footer>
 
   <script>
-    const pageUrl = window.location.href;
     const videos = [
       { title: "Prof. Mohamed Sobhy - Cardiology", url: "https://youtu.be/O5T0As-9g30" },
       { title: "Prof. Reham Wagdy - Pediatric Cardiology", url: "https://youtu.be/H5EOTZ_EC6s" },
@@ -48,9 +55,9 @@
       { title: "Dr. Nesma Salah Howary - Echo in Pediatric Emergencies", url: "https://youtu.be/eScLQEw0vHE" },
       { title: "Eng. Raafat Ahmed - Pediatric Cath Lab", url: "https://youtu.be/yVRtMgvH458" },
       { title: "Smouha Videos 5", url: "https://youtu.be/bEaJw4KApeA" },
-      { title: "Dr. Moataz Shoufy - Pediatrics & Neonatology", url: "https://youtu.be/gWV_MpXrJ5c" },
-      { title: "Dr. Rana Ehab Kandil - Pediatric Cardiology Workshop Case", url: "https://youtube.com/shorts/vBEEQu4yrBk" },
-      { title: "Prof. Hany Adel - Pediatric Cardiology", url: "https://youtube.com/shorts/xbRVWVZbz_c" }
+      { title: "د. معتز شوفي - مدرس طب الأطفال وحديثي الولادة | Dr. Moataz Shoufy", url: "https://youtu.be/gWV_MpXrJ5c" },
+      { title: "د. رنا إيهاب قنديل - ورشة عمل قلب الأطفال | Dr. Rana Ehab Kandil Workshop", url: "https://youtu.be/vBEEQu4yrBk" },
+      { title: "أ.د. هاني عادل - أستاذ قلب الأطفال | Prof. Hany Adel", url: "https://youtu.be/xbRVWVZbz_c" }
     ];
 
     function embed(url) {
@@ -58,15 +65,15 @@
       return m ? `https://www.youtube.com/embed/${m[1]}?rel=0&modestbranding=1` : null;
     }
 
-    function shareButtons(title) {
-      const shareText = encodeURIComponent(title + ' | Smouha Hospital Academy');
-      const shareUrl = encodeURIComponent(pageUrl);
+    function shareButtons(title, videoUrl) {
+      const pageUrl = encodeURIComponent(window.location.href);
+      const text = encodeURIComponent(title + ' - Smouha Hospital Academy');
       return `
-        <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:0.8rem; font-size:0.9rem;">
-          <a href="https://www.facebook.com/sharer/sharer.php?u=${shareUrl}&quote=${shareText}" target="_blank" rel="noopener" style="background:#1877F2; color:white; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">Facebook</a>
-          <a href="https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareText}" target="_blank" rel="noopener" style="background:#000; color:white; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">X / Twitter</a>
-          <a href="https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}" target="_blank" rel="noopener" style="background:#0A66C2; color:white; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">LinkedIn</a>
-          <button onclick="navigator.clipboard.writeText(window.location.href + ' - ' + '${title.replace(/'/g, "\\'")}') ; alert('Link copied! Paste it on Instagram.')" style="background:#E1306C; color:white; border:none; padding:0.4rem 0.8rem; border-radius:6px; cursor:pointer;">Copy for Instagram</button>
+        <div class="share-buttons">
+          <a class="share-fb" href="https://www.facebook.com/sharer/sharer.php?u=${pageUrl}&quote=${text}" target="_blank" rel="noopener">Facebook</a>
+          <a class="share-x" href="https://twitter.com/intent/tweet?url=${pageUrl}&text=${text}" target="_blank" rel="noopener">X / Twitter</a>
+          <a class="share-li" href="https://www.linkedin.com/sharing/share-offsite/?url=${pageUrl}" target="_blank" rel="noopener">LinkedIn</a>
+          <button class="share-ig" onclick="navigator.clipboard.writeText(window.location.href).then(()=>alert('Page link copied! Share on Instagram.')).catch(()=>prompt('Copy link:', window.location.href))">Instagram (Copy)</button>
         </div>
       `;
     }
@@ -81,7 +88,7 @@
           <div class="video-info">
             <h5>${v.title}</h5>
             <p style="font-size:0.85rem;color:#666;">Educational Podcasts</p>
-            ${shareButtons(v.title)}
+            ${shareButtons(v.title, v.url)}
           </div>
         </div>
       `;
