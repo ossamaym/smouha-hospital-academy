@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pediatric Cardiology & Pediatrics | Smouha Academy</title>
+  <title>Pediatric Cardiology | Smouha Academy</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="20261103183704286-a818bc5e-2a91-492c-a914-62e47eb9ca4f.png">
 </head>
@@ -14,7 +14,7 @@
         <img src="20261103183704286-a818bc5e-2a91-492c-a914-62e47eb9ca4f.png" alt="Logo">
         <div class="logo-text">
           <h1>Smouha Academy</h1>
-          <span>Pediatric Cardiology & Pediatrics</span>
+          <span>Pediatric Cardiology</span>
         </div>
       </a>
       <nav>
@@ -30,7 +30,7 @@
   <section style="padding-top:120px;">
     <div class="section-title">
       <h3>Pediatric Cardiology & Pediatrics</h3>
-      <p>Educational sessions and workshop cases from leading pediatric cardiologists and neonatologists at Alexandria University Hospitals and Smouha Medical Campus.</p>
+      <p>Educational videos and workshops from leading pediatric specialists at Alexandria University Hospitals and Smouha Medical Campus, covering pediatrics, neonatology, and pediatric cardiology.</p>
     </div>
     <div class="library-grid" id="videos"></div>
   </section>
@@ -40,11 +40,10 @@
   </footer>
 
   <script>
-    const pageUrl = window.location.href;
     const videos = [
-      { title: "Dr. Moataz Shoufy - Pediatrics & Neonatology", titleAr: "د. معتز شوفي - طب الأطفال وحديثي الولادة", url: "https://youtu.be/gWV_MpXrJ5c" },
-      { title: "Dr. Rana Ehab Kandil - Pediatric Cardiology Workshop Case", titleAr: "د. رنا إيهاب قنديل - حالة ورشة عمل قلب الأطفال", url: "https://youtube.com/shorts/vBEEQu4yrBk" },
-      { title: "Prof. Hany Adel - Pediatric Cardiology", titleAr: "أ.د. هاني عادل - قلب الأطفال", url: "https://youtube.com/shorts/xbRVWVZbz_c" }
+      { title: "Dr. Moataz Shoufy - Pediatrics & Neonatology | د. معتز شوفي - طب الأطفال وحديثي الولادة", url: "https://youtu.be/gWV_MpXrJ5c" },
+      { title: "Dr. Rana Ehab Kandil - Pediatric Cardiology Workshop | د. رنا إيهاب قنديل - ورشة قلب الأطفال", url: "https://youtu.be/vBEEQu4yrBk" },
+      { title: "Prof. Hany Adel - Pediatric Cardiology | أ.د. هاني عادل - قلب الأطفال", url: "https://youtu.be/xbRVWVZbz_c" }
     ];
 
     function embed(url) {
@@ -52,16 +51,16 @@
       return m ? `https://www.youtube.com/embed/${m[1]}?rel=0&modestbranding=1` : null;
     }
 
-    function shareButtons(title, videoUrl) {
-      const shareText = encodeURIComponent(title + ' | Smouha Hospital Academy');
-      const shareUrl = encodeURIComponent(pageUrl);
-      const ytUrl = encodeURIComponent(videoUrl);
+    function shareButtons(title, url) {
+      const pageUrl = encodeURIComponent(window.location.href);
+      const text = encodeURIComponent(title + ' - Smouha Hospital Academy');
+      const ytUrl = encodeURIComponent(url);
       return `
-        <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:0.8rem; font-size:0.9rem;">
-          <a href="https://www.facebook.com/sharer/sharer.php?u=${shareUrl}&quote=${shareText}" target="_blank" rel="noopener" style="background:#1877F2; color:white; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">Facebook</a>
-          <a href="https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareText}" target="_blank" rel="noopener" style="background:#000; color:white; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">X / Twitter</a>
-          <a href="https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}" target="_blank" rel="noopener" style="background:#0A66C2; color:white; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">LinkedIn</a>
-          <button onclick="navigator.clipboard.writeText('${pageUrl} - ${title.replace(/'/g, "\\'")}') ; alert('Link copied! Paste it on Instagram.')" style="background:#E1306C; color:white; border:none; padding:0.4rem 0.8rem; border-radius:6px; cursor:pointer;">Copy for Instagram</button>
+        <div style="display:flex; gap:0.6rem; margin-top:0.8rem; flex-wrap:wrap;">
+          <a href="https://www.facebook.com/sharer/sharer.php?u=${pageUrl}&quote=${text}" target="_blank" rel="noopener" style="background:#1877F2; color:white; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none; font-size:0.85rem;">Facebook</a>
+          <a href="https://twitter.com/intent/tweet?url=${pageUrl}&text=${text}" target="_blank" rel="noopener" style="background:#1DA1F2; color:white; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none; font-size:0.85rem;">X / Twitter</a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=${pageUrl}" target="_blank" rel="noopener" style="background:#0A66C2; color:white; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none; font-size:0.85rem;">LinkedIn</a>
+          <button onclick="navigator.clipboard.writeText('${window.location.origin}/pediatric-cardiology.html'); alert('Link copied! Share on Instagram.');" style="background:#E4405F; color:white; border:none; padding:0.4rem 0.8rem; border-radius:6px; cursor:pointer; font-size:0.85rem;">Instagram (Copy)</button>
         </div>
       `;
     }
@@ -75,7 +74,7 @@
           </div>
           <div class="video-info">
             <h5>${v.title}</h5>
-            <p style="font-size:0.85rem;color:#666;">Pediatric Cardiology & Pediatrics</p>
+            <p style="font-size:0.85rem;color:#666;">Pediatric Cardiology · Smouha Academy</p>
             ${shareButtons(v.title, v.url)}
           </div>
         </div>

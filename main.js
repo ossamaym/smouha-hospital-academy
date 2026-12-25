@@ -45,7 +45,10 @@ const defaultContent = {
     { titleEn: "Dr. Rana Ehab Kandil - Pediatric ECG", titleAr: "د. رنا إيهاب قنديل - كهرباء قلب الأطفال", cat: "Educational Podcasts", subcat: "Pediatric Cardiology", type: "Podcast", url: "https://youtu.be/KpyzTprHEx8", likes: 0, liked: false },
     { titleEn: "Dr. Nesma Salah Howary - Echo in Pediatric Emergencies", titleAr: "د. نسمة صلاح هواري - الإيكو في طوارئ الأطفال", cat: "Educational Podcasts", subcat: "Pediatric Cardiology", type: "Podcast", url: "https://youtu.be/eScLQEw0vHE", likes: 0, liked: false },
     { titleEn: "Eng. Raafat Ahmed - Pediatric Cath Lab", titleAr: "م. رافت أحمد - وحدة قسطرة قلب الأطفال", cat: "Educational Podcasts", subcat: "Pediatric Cardiology", type: "Podcast", url: "https://youtu.be/yVRtMgvH458", likes: 0, liked: false },
-    { titleEn: "Smouha Videos 5", titleAr: "فيديوهات سموحة 5", cat: "Educational Podcasts", type: "Podcast", url: "https://youtu.be/bEaJw4KApeA", likes: 0, liked: false }
+    { titleEn: "Smouha Videos 5", titleAr: "فيديوهات سموحة 5", cat: "Educational Podcasts", type: "Podcast", url: "https://youtu.be/bEaJw4KApeA", likes: 0, liked: false },
+    { titleEn: "Dr. Moataz Shoufy - Pediatrics & Neonatology", titleAr: "د. معتز شوفي - طب الأطفال وحديثي الولادة", cat: "Pediatric Cardiology", subcat: "Pediatric Lectures", type: "Lecture", url: "https://youtu.be/gWV_MpXrJ5c", likes: 0, liked: false },
+    { titleEn: "Dr. Rana Ehab Kandil - Pediatric Cardiology Workshop", titleAr: "د. رنا إيهاب قنديل - ورشة قلب الأطفال", cat: "Pediatric Cardiology", subcat: "Workshop", type: "Workshop", url: "https://youtu.be/vBEEQu4yrBk", likes: 0, liked: false },
+    { titleEn: "Prof. Hany Adel - Pediatric Cardiology", titleAr: "أ.د. هاني عادل - قلب الأطفال", cat: "Pediatric Cardiology", subcat: "Lecture", type: "Lecture", url: "https://youtu.be/xbRVWVZbz_c", likes: 0, liked: false }
   ]
 };
 
@@ -84,14 +87,14 @@ function setLanguage(lang) {
 
 function getEmbedUrl(url) {
   if (!url) return null;
-  const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
   if (yt) return `https://www.youtube.com/embed/${yt[1]}?rel=0&modestbranding=1`;
   return null;
 }
 
 function getThumbnail(url) {
   if (!url) return null;
-  const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
   if (yt) return `https://img.youtube.com/vi/${yt[1]}/hqdefault.jpg`;
   return null;
 }
@@ -145,7 +148,10 @@ function renderAll() {
         const media = thumb
           ? `<img src="${thumb}" alt="${cat}" style="width:100%;height:180px;object-fit:cover;border-radius:8px 8px 0 0;">`
           : `<div style="height:180px;background:#1B4F8A;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:2.5rem;border-radius:8px 8px 0 0;">▶</div>`;
-        const page = cat === 'Clinical Pharmacy' ? 'clinical-pharmacy.html' : cat === 'Educational Podcasts' ? 'educational-podcasts.html' : '#';
+        let page = '#';
+        if (cat === 'Clinical Pharmacy') page = 'clinical-pharmacy.html';
+        else if (cat === 'Educational Podcasts') page = 'educational-podcasts.html';
+        else if (cat === 'Pediatric Cardiology') page = 'pediatric-cardiology.html';
         return `
           <div class="video-card" style="cursor:pointer;" onclick="location.href='${page}'">
             ${media}
