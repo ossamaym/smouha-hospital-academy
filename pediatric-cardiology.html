@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pediatric Cardiology & Pediatrics | Smouha Academy</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="20261103183704286-a818bc5e-2a91-492c-a914-62e47eb9ca4f.png">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo-area">
+        <img src="20261103183704286-a818bc5e-2a91-492c-a914-62e47eb9ca4f.png" alt="Logo">
+        <div class="logo-text">
+          <h1>Smouha Academy</h1>
+          <span>Pediatric Cardiology & Pediatrics</span>
+        </div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#library">Library</a></li>
+        </ul>
+      </nav>
+      <button class="lang-switch" onclick="document.body.classList.toggle('rtl')">العربية</button>
+    </div>
+  </header>
+
+  <section style="padding-top:120px;">
+    <div class="section-title">
+      <h3>Pediatric Cardiology & Pediatrics</h3>
+      <p>Educational sessions and workshop cases from leading pediatric cardiologists and neonatologists at Alexandria University Hospitals and Smouha Medical Campus.</p>
+    </div>
+    <div class="library-grid" id="videos"></div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Smouha Hospital Academy</p>
+  </footer>
+
+  <script>
+    const pageUrl = window.location.href;
+    const videos = [
+      { title: "Dr. Moataz Shoufy - Pediatrics & Neonatology", titleAr: "د. معتز شوفي - طب الأطفال وحديثي الولادة", url: "https://youtu.be/gWV_MpXrJ5c" },
+      { title: "Dr. Rana Ehab Kandil - Pediatric Cardiology Workshop Case", titleAr: "د. رنا إيهاب قنديل - حالة ورشة عمل قلب الأطفال", url: "https://youtube.com/shorts/vBEEQu4yrBk" },
+      { title: "Prof. Hany Adel - Pediatric Cardiology", titleAr: "أ.د. هاني عادل - قلب الأطفال", url: "https://youtube.com/shorts/xbRVWVZbz_c" }
+    ];
+
+    function embed(url) {
+      const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+      return m ? `https://www.youtube.com/embed/${m[1]}?rel=0&modestbranding=1` : null;
+    }
+
+    function shareButtons(title, videoUrl) {
+      const shareText = encodeURIComponent(title + ' | Smouha Hospital Academy');
+      const shareUrl = encodeURIComponent(pageUrl);
+      const ytUrl = encodeURIComponent(videoUrl);
+      return `
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:0.8rem; font-size:0.9rem;">
+          <a href="https://www.facebook.com/sharer/sharer.php?u=${shareUrl}&quote=${shareText}" target="_blank" rel="noopener" style="background:#1877F2; color:white; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">Facebook</a>
+          <a href="https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareText}" target="_blank" rel="noopener" style="background:#000; color:white; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">X / Twitter</a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}" target="_blank" rel="noopener" style="background:#0A66C2; color:white; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">LinkedIn</a>
+          <button onclick="navigator.clipboard.writeText('${pageUrl} - ${title.replace(/'/g, "\\'")}') ; alert('Link copied! Paste it on Instagram.')" style="background:#E1306C; color:white; border:none; padding:0.4rem 0.8rem; border-radius:6px; cursor:pointer;">Copy for Instagram</button>
+        </div>
+      `;
+    }
+
+    document.getElementById('videos').innerHTML = videos.map(v => {
+      const src = embed(v.url);
+      return `
+        <div class="video-card">
+          <div class="video-thumb" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+            <iframe src="${src}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="video-info">
+            <h5>${v.title}</h5>
+            <p style="font-size:0.85rem;color:#666;">Pediatric Cardiology & Pediatrics</p>
+            ${shareButtons(v.title, v.url)}
+          </div>
+        </div>
+      `;
+    }).join('');
+  </script>
+</body>
+</html>
